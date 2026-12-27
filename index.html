@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NEXSTUDIO — Imagine, Design, Create.">
+  <title>NEXSTUDIO | Imagine. Design. Create.</title>
+  <style>
+    :root { --blue: #1685ff; --dark: #050914; --panel: #101a2d; --white: #f5f8ff; --muted: #aab7ca; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: Arial, sans-serif; background: var(--dark); color: var(--white); line-height: 1.6; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 20px 8%; background: #080f1d; border-bottom: 1px solid #1c2b43; position: sticky; top: 0; z-index: 10; }
+    .logo { font-size: 25px; font-weight: 800; letter-spacing: 2px; }
+    .logo span { color: var(--blue); }
+    nav { display: flex; gap: 25px; }
+    nav a { color: var(--white); text-decoration: none; font-size: 14px; }
+    nav a:hover { color: var(--blue); }
+    #menuButton { display: none; color: white; background: transparent; border: 1px solid #52627a; border-radius: 8px; padding: 7px 11px; font-size: 20px; }
+    .hero { min-height: 82vh; padding: 100px 8%; display: flex; flex-direction: column; justify-content: center; background: radial-gradient(ellipse at 80% 30%, #123c70 0%, transparent 45%), var(--dark); }
+    .eyebrow { color: var(--blue); font-weight: bold; letter-spacing: 4px; text-transform: uppercase; }
+    h1 { font-size: clamp(42px, 8vw, 82px); line-height: 1.05; margin: 18px 0; }
+    h1 span { color: var(--blue); }
+    .hero p { color: var(--muted); max-width: 580px; font-size: 18px; margin-bottom: 30px; }
+    .button { display: inline-block; width: fit-content; background: var(--blue); color: white; padding: 12px 22px; border-radius: 7px; text-decoration: none; font-weight: bold; border: 0; cursor: pointer; }
+    .button:hover { background: #0068d9; }
+    section { padding: 75px 8%; }
+    .section-title { font-size: 34px; margin-bottom: 12px; }
+    .section-intro { color: var(--muted); max-width: 650px; margin-bottom: 30px; }
+    .about { background: #080f1d; border-top: 1px solid #1c2b43; border-bottom: 1px solid #1c2b43; }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .card { background: var(--panel); border: 1px solid #223653; border-radius: 13px; padding: 25px; transition: transform .2s, border-color .2s; }
+    .card:hover { transform: translateY(-5px); border-color: var(--blue); }
+    .card h3 { color: var(--blue); margin-bottom: 8px; }
+    .card p { color: var(--muted); }
+    .project { border: 1px dashed #3c5b80; border-radius: 12px; padding: 35px; text-align: center; color: var(--muted); }
+    footer { text-align: center; padding: 28px 8%; background: #080f1d; color: var(--muted); border-top: 1px solid #1c2b43; }
+    footer strong { color: var(--blue); }
+    @media (max-width: 650px) {
+      header { padding: 16px 6%; }
+      #menuButton { display: block; }
+      nav { display: none; position: absolute; top: 65px; left: 0; width: 100%; padding: 20px; background: #080f1d; flex-direction: column; text-align: center; }
+      nav.open { display: flex; }
+      .hero { padding: 75px 6%; min-height: 75vh; }
+      section { padding: 60px 6%; }
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">NEX<span>STUDIO</span></div>
+    <button id="menuButton" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav id="navigation">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="eyebrow">Welcome to NEXSTUDIO</div>
+      <h1>IMAGINE.<br><span>DESIGN.</span><br>CREATE.</h1>
+      <p>A creative studio exploring ideas through technology, design and innovation. This is where imagination becomes a project.</p>
+      <a class="button" href="#services">Explore Services</a>
+    </section>
+    <section class="about" id="about">
+      <h2 class="section-title">About NEXSTUDIO</h2>
+      <p class="section-intro">NEXSTUDIO is a creative learning project built around imagination, technology and innovation. We explore new skills and turn ideas into useful digital projects.</p>
+    </section>
+    <section id="services">
+      <h2 class="section-title">Our Services</h2>
+      <p class="section-intro">Explore the areas we are learning and building projects in.</p>
+      <div class="cards">
+        <article class="card"><h3>Video Editing</h3><p>Learning to create clear, engaging video projects.</p></article>
+        <article class="card"><h3>Web Development</h3><p>Building websites with HTML, CSS and JavaScript.</p></article>
+        <article class="card"><h3>Presentation Solutions</h3><p>Creating organised and interesting presentations.</p></article>
+        <article class="card"><h3>AI &amp; Automation</h3><p>Exploring beginner-friendly AI and automation ideas.</p></article>
+      </div>
+    </section>
+    <section id="projects">
+      <h2 class="section-title">Our Projects</h2>
+      <p class="section-intro">A space to showcase projects as they are completed.</p>
+      <div class="project"><h3>Projects coming soon</h3><p>New ideas are in development.</p></div>
+    </section>
+  </main>
+  <footer>
+    <p><strong>NEXSTUDIO</strong> — IMAGINE • DESIGN • CREATE</p>
+    <p>© <span id="year"></span> NEXSTUDIO. Learning through creativity.</p>
+  </footer>
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const navigation = document.getElementById("navigation");
+    menuButton.addEventListener("click", () => {
+      const isOpen = navigation.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", isOpen);
+      menuButton.textContent = isOpen ? "×" : "☰";
+    });
+    navigation.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navigation.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.textContent = "☰";
+      });
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
